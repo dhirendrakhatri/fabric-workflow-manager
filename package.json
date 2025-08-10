@@ -1,0 +1,48 @@
+{
+"name": "fabric-workflow-manager",
+"version": "1.0.0",
+"description": "Offline fabric workflow manager (meters, single user)",
+"main": "main.js",
+"scripts": {
+"dev": "concurrently \"vite\" \"electron .\"",
+"build": "vite build && electron-builder",
+"start": "electron .",
+"migrate": "node scripts/migrate.js"
+},
+"dependencies": {
+"better-sqlite3": "^9.0.0",
+"concurrently": "^8.2.0",
+"electron": "^29.0.0",
+"react": "^18.2.0",
+"react-dom": "^18.2.0",
+"exceljs": "^4.3.0",
+"dayjs": "^1.11.10",
+"react-datepicker": "^4.8.0",
+"papaparse": "^5.4.1"
+},
+"devDependencies": {
+"@vitejs/plugin-react": "^4.0.0",
+"electron-builder": "^24.6.0",
+"vite": "^5.0.0"
+},
+"build": {
+"appId": "com.example.fabricworkflowmanager",
+"productName": "Fabric Workflow Manager",
+"files": [
+"dist/**/*",
+"main.js",
+"preload.js",
+"package.json"
+],
+"extraResources": [
+{
+"from": "migrations/",
+"to": "migrations",
+"filter": ["**/*"]
+}
+],
+"directories": {
+"buildResources": "assets"
+}
+}
+}
